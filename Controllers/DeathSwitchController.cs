@@ -22,6 +22,13 @@ namespace WillCreate.Controllers
             return View(model);
         }
 
+        public IActionResult BeneficiaryDemo()
+        {
+            var model = _repository.GetDashboard(TempData["DeathSwitchNotice"] as string);
+
+            return View(model);
+        }
+
         [HttpGet]
         public IActionResult VerifyBeneficiaryIdentity(string step = "id")
         {
@@ -38,21 +45,25 @@ namespace WillCreate.Controllers
         [HttpGet]
         public IActionResult AddBeneficiary()
         {
-            return View(new AddBeneficiaryViewModel());
+            return View(new AddBeneficiaryViewModel
+            {
+                BankName = "Standard Bank",
+                AccountType = "Savings"
+            });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ConfirmAlive()
+        public IActionResult ConfirmAlive(string returnTo = null)
         {
             _repository.ConfirmAlive();
             TempData["DeathSwitchNotice"] = "Liveness ping saved locally.";
-            return RedirectToAction(nameof(Index));
+            return RedirectToDemo(returnTo);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult RecordSignal(string signalType)
+        public IActionResult RecordSignal(string signalType, string returnTo = null)
         {
             if (signalType == "Hospital" || signalType == "NextOfKin")
             {
@@ -60,7 +71,7 @@ namespace WillCreate.Controllers
                 TempData["DeathSwitchNotice"] = "Signal recorded locally.";
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToDemo(returnTo);
         }
 
         [HttpPost]
@@ -84,8 +95,7 @@ namespace WillCreate.Controllers
         {
             if (!ModelState.IsValid)
             {
-                TempData["DeathSwitchNotice"] = "Please enter a beneficiary name and an allocation from 1 to 100.";
-                return RedirectToAction(nameof(Index));
+                return View(beneficiary);
             }
 
             TempData["DeathSwitchNotice"] = _repository.AddBeneficiary(beneficiary);
@@ -98,6 +108,16 @@ namespace WillCreate.Controllers
         {
             _repository.RemoveBeneficiary(id);
             TempData["DeathSwitchNotice"] = "Beneficiary removed locally.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        private IActionResult RedirectToDemo(string returnTo)
+        {
+            if (returnTo == nameof(BeneficiaryDemo))
+            {
+                return RedirectToAction(nameof(BeneficiaryDemo));
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

@@ -103,12 +103,17 @@ namespace WillCreate.Data
 
             using var command = connection.CreateCommand();
             command.CommandText = """
-                INSERT INTO Beneficiaries (FullName, Relationship, AllocationPercentage, CreatedAt)
-                VALUES ($fullName, $relationship, $allocationPercentage, $createdAt);
+                INSERT INTO Beneficiaries (FullName, Relationship, AllocationPercentage, NationalIdNumber, ContactNumber, BankName, AccountType, AccountNumber, CreatedAt)
+                VALUES ($fullName, $relationship, $allocationPercentage, $nationalIdNumber, $contactNumber, $bankName, $accountType, $accountNumber, $createdAt);
                 """;
             command.Parameters.AddWithValue("$fullName", beneficiary.FullName.Trim());
             command.Parameters.AddWithValue("$relationship", string.IsNullOrWhiteSpace(beneficiary.Relationship) ? "Beneficiary" : beneficiary.Relationship.Trim());
             command.Parameters.AddWithValue("$allocationPercentage", beneficiary.AllocationPercentage);
+            command.Parameters.AddWithValue("$nationalIdNumber", beneficiary.NationalIdNumber.Trim());
+            command.Parameters.AddWithValue("$contactNumber", beneficiary.ContactNumber.Trim());
+            command.Parameters.AddWithValue("$bankName", beneficiary.BankName.Trim());
+            command.Parameters.AddWithValue("$accountType", beneficiary.AccountType.Trim());
+            command.Parameters.AddWithValue("$accountNumber", beneficiary.AccountNumber.Trim());
             command.Parameters.AddWithValue("$createdAt", DateTime.UtcNow.ToString("O"));
             command.ExecuteNonQuery();
 
@@ -184,6 +189,11 @@ namespace WillCreate.Data
                     FullName TEXT NOT NULL,
                     Relationship TEXT NOT NULL,
                     AllocationPercentage INTEGER NOT NULL,
+                    NationalIdNumber TEXT NOT NULL DEFAULT '',
+                    ContactNumber TEXT NOT NULL DEFAULT '',
+                    BankName TEXT NOT NULL DEFAULT 'Standard Bank',
+                    AccountType TEXT NOT NULL DEFAULT 'Savings',
+                    AccountNumber TEXT NOT NULL DEFAULT '',
                     CreatedAt TEXT NOT NULL
                 );
 
@@ -199,6 +209,11 @@ namespace WillCreate.Data
             command.Parameters.AddWithValue("$lastAliveAt", DateTime.UtcNow.AddDays(-12).ToString("O"));
             command.ExecuteNonQuery();
 
+            EnsureBeneficiaryColumn(connection, "NationalIdNumber", "TEXT NOT NULL DEFAULT ''");
+            EnsureBeneficiaryColumn(connection, "ContactNumber", "TEXT NOT NULL DEFAULT ''");
+            EnsureBeneficiaryColumn(connection, "BankName", "TEXT NOT NULL DEFAULT 'Standard Bank'");
+            EnsureBeneficiaryColumn(connection, "AccountType", "TEXT NOT NULL DEFAULT 'Savings'");
+            EnsureBeneficiaryColumn(connection, "AccountNumber", "TEXT NOT NULL DEFAULT ''");
             SeedBeneficiaries(connection);
         }
 
@@ -271,7 +286,7 @@ namespace WillCreate.Data
         {
             using var command = connection.CreateCommand();
             command.CommandText = """
-                SELECT Id, FullName, Relationship, AllocationPercentage
+                SELECT Id, FullName, Relationship, AllocationPercentage, NationalIdNumber, ContactNumber, BankName, AccountType, AccountNumber
                 FROM Beneficiaries
                 ORDER BY Id;
                 """;
@@ -285,11 +300,32 @@ namespace WillCreate.Data
                     Id = reader.GetInt32(0),
                     FullName = reader.GetString(1),
                     Relationship = reader.GetString(2),
-                    AllocationPercentage = reader.GetInt32(3)
+                    AllocationPercentage = reader.GetInt32(3),
+                    NationalIdNumber = reader.GetString(4),
+                    ContactNumber = reader.GetString(5),
+                    BankName = reader.GetString(6),
+                    AccountType = reader.GetString(7),
+                    AccountNumber = reader.GetString(8)
                 });
             }
 
             return beneficiaries;
+        }
+
+        private static void EnsureBeneficiaryColumn(SqliteConnection connection, string columnName, string definition)
+        {
+            using var checkCommand = connection.CreateCommand();
+            checkCommand.CommandText = "SELECT COUNT(*) FROM pragma_table_info('Beneficiaries') WHERE name = $columnName;";
+            checkCommand.Parameters.AddWithValue("$columnName", columnName);
+
+            if (Convert.ToInt32(checkCommand.ExecuteScalar()) > 0)
+            {
+                return;
+            }
+
+            using var alterCommand = connection.CreateCommand();
+            alterCommand.CommandText = $"ALTER TABLE Beneficiaries ADD COLUMN {columnName} {definition};";
+            alterCommand.ExecuteNonQuery();
         }
 
         private static void SeedBeneficiaries(SqliteConnection connection)
@@ -303,22 +339,27 @@ namespace WillCreate.Data
 
             var seedBeneficiaries = new[]
             {
-                new MoneyBeneficiaryViewModel { FullName = "Lerato Mokoena", Relationship = "Spouse", AllocationPercentage = 50 },
-                new MoneyBeneficiaryViewModel { FullName = "Naledi Mokoena", Relationship = "Daughter", AllocationPercentage = 20 },
-                new MoneyBeneficiaryViewModel { FullName = "Bokang Mokoena", Relationship = "Son", AllocationPercentage = 20 },
-                new MoneyBeneficiaryViewModel { FullName = "Dineo Mokoena", Relationship = "Mother", AllocationPercentage = 10 }
+                new MoneyBeneficiaryViewModel { FullName = "Lerato Mokoena", Relationship = "Spouse", AllocationPercentage = 50, NationalIdNumber = "8001015009087", ContactNumber = "0825552204", BankName = "Standard Bank", AccountType = "Savings", AccountNumber = "1001222204" },
+                new MoneyBeneficiaryViewModel { FullName = "Naledi Mokoena", Relationship = "Daughter", AllocationPercentage = 20, NationalIdNumber = "1405050123082", ContactNumber = "0835556611", BankName = "Standard Bank", AccountType = "Savings", AccountNumber = "1001566611" },
+                new MoneyBeneficiaryViewModel { FullName = "Bokang Mokoena", Relationship = "Son", AllocationPercentage = 20, NationalIdNumber = "1708080117084", ContactNumber = "0845556629", BankName = "Standard Bank", AccountType = "Savings", AccountNumber = "1001566629" },
+                new MoneyBeneficiaryViewModel { FullName = "Dineo Mokoena", Relationship = "Mother", AllocationPercentage = 10, NationalIdNumber = "5603030205081", ContactNumber = "0815559910", BankName = "Standard Bank", AccountType = "Savings", AccountNumber = "1001899910" }
             };
 
             foreach (var beneficiary in seedBeneficiaries)
             {
                 using var command = connection.CreateCommand();
                 command.CommandText = """
-                    INSERT INTO Beneficiaries (FullName, Relationship, AllocationPercentage, CreatedAt)
-                    VALUES ($fullName, $relationship, $allocationPercentage, $createdAt);
+                    INSERT INTO Beneficiaries (FullName, Relationship, AllocationPercentage, NationalIdNumber, ContactNumber, BankName, AccountType, AccountNumber, CreatedAt)
+                    VALUES ($fullName, $relationship, $allocationPercentage, $nationalIdNumber, $contactNumber, $bankName, $accountType, $accountNumber, $createdAt);
                     """;
                 command.Parameters.AddWithValue("$fullName", beneficiary.FullName);
                 command.Parameters.AddWithValue("$relationship", beneficiary.Relationship);
                 command.Parameters.AddWithValue("$allocationPercentage", beneficiary.AllocationPercentage);
+                command.Parameters.AddWithValue("$nationalIdNumber", beneficiary.NationalIdNumber);
+                command.Parameters.AddWithValue("$contactNumber", beneficiary.ContactNumber);
+                command.Parameters.AddWithValue("$bankName", beneficiary.BankName);
+                command.Parameters.AddWithValue("$accountType", beneficiary.AccountType);
+                command.Parameters.AddWithValue("$accountNumber", beneficiary.AccountNumber);
                 command.Parameters.AddWithValue("$createdAt", DateTime.UtcNow.ToString("O"));
                 command.ExecuteNonQuery();
             }
