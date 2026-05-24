@@ -61,7 +61,9 @@ Release thresholds:
 - SQLite via `Microsoft.Data.Sqlite.Core`
 - Local file storage under `App_Data/uploads`
 
-## Project Structure
+## How the Code Is Structured
+
+WillCreate follows a standard ASP.NET Core MVC structure. The code is split into controllers, models, views, data access, and static assets.
 
 ```text
 Controllers/
@@ -92,19 +94,50 @@ wwwroot/
   lib/
 ```
 
-## Getting Started
+### Main Folders
+
+- `Controllers/` contains the request handlers. These decide what data should be loaded and which Razor view should be returned.
+- `Models/` contains the view models used to pass structured data from controllers and repositories into the UI.
+- `Views/` contains the Razor pages that render the mobile banking screens.
+- `Data/` contains `DeathSwitchRepository`, which manages the local SQLite database, seeded data, beneficiary records, uploaded document metadata, and DeathSwitch signal state.
+- `wwwroot/` contains static frontend assets such as CSS, JavaScript, Bootstrap, jQuery, and Bootstrap Icons.
+- `App_Data/` contains local runtime data, including the SQLite database and uploaded demo documents.
+
+### Key Files
+
+- `Program.cs` configures MVC, static files, routing, and the `DeathSwitchRepository` service.
+- `Controllers/HomeController.cs` loads the mobile banking home dashboard.
+- `Controllers/DeathSwitchController.cs` handles the main DeathSwitch demo, beneficiary demo, document uploads, signal recording, and beneficiary creation/removal.
+- `Controllers/LovedOnesController.cs` supports the loved-ones verification and beneficiary list demo.
+- `Models/MoneyBeneficiaryViewModel.cs` defines beneficiary information and the add-beneficiary form fields.
+- `Data/DeathSwitchRepository.cs` creates the SQLite tables, seeds demo data, calculates signal status, and persists local demo changes.
+
+## How to Run It
 
 ### Prerequisites
 
 - .NET 9 SDK or newer
 - Windows, macOS, or Linux with a supported .NET runtime
 
-### Run Locally
+### 1. Open the Project Folder
 
-From the project root:
+From a terminal, move into the project root:
+
+```powershell
+cd C:\Users\Ismael\Downloads\WillCreate\WillCreate
+```
+
+### 2. Restore Dependencies
 
 ```powershell
 dotnet restore
+```
+
+### 3. Run the App
+
+Use the default launch profile:
+
+```powershell
 dotnet run
 ```
 
@@ -114,10 +147,41 @@ Then open:
 http://localhost:5173
 ```
 
-If the default port is already in use:
+### 4. Run on a Specific Port
+
+If the default port is already in use, run it on another port:
 
 ```powershell
 dotnet run --urls http://localhost:5127
+```
+
+Then open:
+
+```text
+http://localhost:5127
+```
+
+### Useful Demo URLs
+
+```text
+http://localhost:5173/
+http://localhost:5173/DeathSwitch
+http://localhost:5173/DeathSwitch/BeneficiaryDemo
+http://localhost:5173/LovedOnes/Beneficiaries
+```
+
+If you run on a different port, replace `5173` with that port number.
+
+### Build Without Running
+
+```powershell
+dotnet build
+```
+
+If another running copy of the app locks the normal `bin` output folder, build to a separate folder:
+
+```powershell
+dotnet build -o build-check
 ```
 
 ## Local Data
@@ -175,4 +239,3 @@ Collaborator 2: Luyanda Shezi
 Collaborator 3: Edwin Van zyl
 
 Overall Code Contributor: Ismael Dlamini
-
