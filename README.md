@@ -169,3 +169,10 @@ WillCreate_App_Presentation.pptx
 ```
 
 It summarizes the app concept, user journeys, signal model, architecture, and demo script.
+
+Collaborator 1: Ismael
+Collaborator 2: Luyanda Shezi
+Collaborator 3: Edwin Van zyl
+
+Overall Code Contributor: Ismael Dlamini
+
