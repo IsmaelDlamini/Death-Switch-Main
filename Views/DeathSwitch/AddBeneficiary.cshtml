@@ -1,0 +1,143 @@
+@model WillCreate.Models.AddBeneficiaryViewModel
+
+@{
+    ViewData["Title"] = "Add Beneficiary";
+}
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mobile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fdfdfd;
+        min-height: 100vh;
+        padding-bottom: 90px;
+        position: relative;
+    }
+
+    .secure-badge {
+        background-color: #e8f0fe;
+        color: #2a52be;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 20px;
+        padding: 6px 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-verify-card {
+        background: linear-gradient(135deg, #091468 0%, #2040b8 100%);
+        border-radius: 24px;
+        color: white;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(32, 64, 184, 0.15);
+    }
+
+    .beneficiary-form-card {
+        background: white;
+        border: 1px solid #f0f2f5;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-item-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 10px;
+        color: #0f2c8d;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .nav-item-custom i {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+</style>
+
+<div class="mobile-container p-3">
+    <div class="d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width: 20px; height: 24px; background: #ff6b35; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;"></div>
+            <div>
+                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 0.5px; line-height:1;">Standard Bank</small>
+                <strong style="color: #1e2538; font-size: 18px;">DeathSwitch</strong>
+            </div>
+        </div>
+        <div class="secure-badge d-flex align-items-center gap-1">
+            <i class="bi bi-shield-check"></i> Verified
+        </div>
+    </div>
+
+    <div class="hero-verify-card mb-4">
+        <small class="opacity-60 text-uppercase d-block fw-bold mb-1" style="font-size: 10px;">Identity complete</small>
+        <h4 class="fw-bold mb-2" style="font-size: 22px;">Add a money beneficiary</h4>
+        <p class="m-0 opacity-80" style="font-size: 12px; line-height: 1.6;">
+            Your prototype identity check is complete. Add the person who should receive part of the money left in the account.
+        </p>
+    </div>
+
+    <div class="beneficiary-form-card">
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-person-plus text-primary fs-5"></i>
+            <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Beneficiary details</h5>
+        </div>
+
+        <form asp-controller="DeathSwitch" asp-action="AddBeneficiary" method="post">
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label small fw-bold text-muted">Full name</label>
+                <input asp-for="FullName" class="form-control" placeholder="Full name" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Relationship" class="form-label small fw-bold text-muted">Relationship</label>
+                <input asp-for="Relationship" class="form-control" placeholder="Relationship" />
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="AllocationPercentage" class="form-label small fw-bold text-muted">Allocation percentage</label>
+                <input asp-for="AllocationPercentage" type="number" min="1" max="100" class="form-control" placeholder="%" />
+                <span asp-validation-for="AllocationPercentage" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 rounded-4 fw-bold" style="background-color: #2a52be; border: none;">
+                Add beneficiary
+            </button>
+        </form>
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-controller="DeathSwitch" asp-action="Index" class="nav-item-custom">
+            <i class="bi bi-house-door"></i>
+            <span>Dashboard</span>
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

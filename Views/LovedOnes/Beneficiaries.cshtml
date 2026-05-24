@@ -1,0 +1,233 @@
+﻿@model WillCreate.Models.BeneficiariesViewModel
+
+@{
+    ViewData["Title"] = "Beneficiaries";
+}
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mobile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fdfdfd;
+        min-height: 100vh;
+        padding-bottom: 90px;
+        position: relative;
+    }
+
+    .add-btn-circle {
+        width: 40px;
+        height: 40px;
+        background-color: #f0f4f9;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        color: #0d6efd;
+    }
+    /* Summary Panel & Segmented Tracking Bar */
+    .summary-card {
+        background: white;
+        border: 1px solid #f0f2f7;
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+
+    .segmented-progress-bar {
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        width: 100%;
+        background-color: #ebedf2;
+    }
+    /* Individual Member Data Card */
+    .beneficiary-card {
+        background: white;
+        border: 1px solid #eef0f5;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+    }
+
+    .avatar-placeholder {
+        width: 44px;
+        height: 44px;
+        background-color: #fafbfc;
+        color: #a0aacc;
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    /* Badges & Tags Styling */
+    .tag-emergency {
+        background-color: #fff2ec;
+        color: #ff6b35;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        border: none;
+    }
+
+    .tag-verified {
+        background-color: #e6f9f0;
+        color: #198754;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+    .tag-media {
+        background-color: #f0f4f9;
+        color: #4b5b82;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+    .bank-match-row {
+        background-color: #fcfdfe;
+        border-top: 1px solid #f6f7fa;
+        padding: 10px 16px;
+        font-size: 12px;
+        color: #5a657d;
+    }
+    /* Fixed Layout Foot Navigation Menu */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-item-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 10px;
+        color: #0f2c8d;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+        .nav-item-custom.active {
+            color: #0f2c8d;
+            font-weight: 700;
+        }
+
+        .nav-item-custom i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+    .active-indicator {
+        width: 20px;
+        height: 3px;
+        background-color: #ff4a22;
+        border-radius: 2px;
+        margin-top: 2px;
+    }
+</style>
+
+<div class="mobile-container p-3">
+
+    <div class="d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width: 20px; height: 24px; background: #ff6b35; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;"></div>
+            <div>
+                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 0.5px; line-height:1;">Standard Bank</small>
+                <strong style="color: #1e2538; font-size: 18px;">DeathSwitch</strong>
+            </div>
+        </div>
+        <button class="add-btn-circle"><i class="bi bi-plus-lg fs-5"></i></button>
+    </div>
+
+    <div class="summary-card mb-3">
+        <div class="d-flex justify-content-between align-items-baseline mb-1">
+            <h4 class="fw-bold m-0" style="color: #1e2538; font-size: 20px;">Loved ones</h4>
+            <span class="text-success fw-bold" style="font-size: 14px;">@Model.StatusText</span>
+        </div>
+        <small class="text-muted d-block mb-3" style="font-size: 12px;">
+            Allocation · @Model.TotalAllocation% · Emergency release: R @Model.EmergencyReleaseAmount.ToString("#,##0")
+        </small>
+
+        <div class="segmented-progress-bar">
+            <div style="width: 50%; background-color: #1a3cb5;"></div>
+            <div style="width: 20%; background-color: #ff6b35;"></div>
+            <div style="width: 20%; background-color: #0a1647;"></div>
+            <div style="width: 10%; background-color: #ffa47a;"></div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-3 mb-4">
+        @foreach (var user in Model.BeneficiaryList)
+        {
+            <div class="beneficiary-card">
+                <div class="p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-placeholder">@user.Initials</div>
+                            <div>
+                                <strong class="d-block" style="color: #1e2538; font-size: 15px;">@user.FullName</strong>
+                                <small class="text-muted" style="font-size: 12px;">@user.Relationship</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <h4 class="m-0 fw-bold" style="color: #1e2538; font-size: 20px;">@user.AllocationPercentage%</h4>
+                            <small class="text-muted" style="font-size: 10px; font-weight:500;">of bank-account money</small>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (user.IsEmergencyFirst)
+                        {
+                            <span class="tag-emergency"><i class="bi bi-clock-history me-1"></i> Emergency first</span>
+                        }
+                        @if (user.IsIdVerified)
+                        {
+                            <span class="tag-verified"><i class="bi bi-shield-check me-1"></i> ID verified</span>
+                        }
+                        <span class="tag-media"><i class="bi @user.MediaIconClass me-1"></i> @user.VerificationMediaText</span>
+                    </div>
+                </div>
+
+                <div class="bank-match-row d-flex justify-content-between align-items-center">
+                    <span>Pays to · Standard Bank ••@user.BankAccountMask</span>
+                    @if (user.NameMatchesBankRecord)
+                    {
+                        <span class="text-success fw-600" style="font-size: 11px;"><i class="bi bi-check2 me-1"></i> Name matches</span>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-controller="Home" asp-action="Index" class="nav-item-custom">
+            <i class="bi bi-house-door"></i>
+            <span>Home</span>
+        </a>
+    </div>
+
+</div>

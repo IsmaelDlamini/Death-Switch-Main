@@ -1,0 +1,322 @@
+﻿@model WillCreate.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mobile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fdfdfd;
+        min-height: 100vh;
+        padding-bottom: 90px; /* Spacer for fixed bottom navbar */
+        position: relative;
+    }
+
+    .avatar-circle {
+        width: 48px;
+        height: 48px;
+        background-color: #f0f4f9;
+        color: #0d6efd;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .notification-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: white;
+        border: 1px solid #eaeaea;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: 8px;
+        height: 8px;
+        background-color: #ff6b35;
+        border-radius: 50%;
+    }
+    /* Banking Card Gradient */
+    .balance-card {
+        background: linear-gradient(135deg, #051466 0%, #1132a3 50%, #1946c7 100%);
+        border-radius: 24px;
+        color: white;
+        padding: 24px;
+        box-shadow: 0 10px 20px rgba(17, 50, 163, 0.15);
+    }
+
+    .action-btn-box {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        border: none;
+        color: white;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .action-btn-box:active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .action-btn-box i {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+    /* DeathSwitch Banner */
+    .deathswitch-banner {
+        background: linear-gradient(135deg, #091353 0%, #433d8b 100%);
+        border-radius: 20px;
+        color: white;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-decoration: none;
+    }
+
+    .shield-icon-box {
+        width: 42px;
+        height: 42px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+    /* Utility Action Row */
+    .manage-card {
+        background: white;
+        border-radius: 18px;
+        border: 1px solid #f0f0f0;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .manage-icon-box {
+        width: 42px;
+        height: 42px;
+        background: #fff3ed;
+        color: #ff6b35;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+    /* Transaction Row Styling */
+    .tx-circle {
+        width: 40px;
+        height: 40px;
+        background-color: #e9f0f8;
+        color: #4b6b94;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    /* Bottom Navigation */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-item-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 10px;
+        color: #0f2c8d;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+        .nav-item-custom.active {
+            color: #0f2c8d;
+            font-weight: 700;
+        }
+
+        .nav-item-custom i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+    .active-indicator {
+        width: 20px;
+        height: 3px;
+        background-color: #ff4a22;
+        border-radius: 2px;
+        margin-top: 2px;
+    }
+</style>
+
+<div class="mobile-container p-3">
+
+    <div class="d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="avatar-circle">TM</div>
+            <div>
+                <small class="text-muted d-block text-uppercase tracking-wider" style="font-size: 10px; font-weight:700;">Welcome back</small>
+                <strong style="color: #2b3445; font-size: 18px;">@Model.UserName</strong>
+            </div>
+        </div>
+        <button class="notification-btn btn">
+            <i class="bi bi-bell text-dark fs-5"></i>
+            <div class="notification-badge"></div>
+        </button>
+    </div>
+
+    <div class="balance-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="opacity-75 text-uppercase" style="font-size: 11px; font-weight: 600; letter-spacing: 0.5px;">
+                @Model.AccountType - ··@Model.MaskedAccountNumber
+            </span>
+            <i class="bi bi-eye opacity-75 fs-5" style="cursor: pointer;"></i>
+        </div>
+
+        <div class="d-flex align-items-baseline mb-1">
+            <span class="fs-4 me-1 fw-normal">R</span>
+            <span class="display-6 fw-bold">@(((int)Model.AvailableBalance).ToString("#,##0", new System.Globalization.CultureInfo("fr-FR")))</span>
+            <span class="fs-5 opacity-70">.@(((int)((Model.AvailableBalance - (int)Model.AvailableBalance) * 100)).ToString("00"))</span>
+        </div>
+        <small class="d-block opacity-75 mb-4" style="font-size: 11px;">Available balance</small>
+
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="action-btn-box w-100">
+                    <i class="bi bi-send"></i> Pay
+                </button>
+            </div>
+            <div class="col-3">
+                <button class="action-btn-box w-100">
+                    <i class="bi bi-plus-lg"></i> Top up
+                </button>
+            </div>
+            <div class="col-3">
+                <button class="action-btn-box w-100">
+                    <i class="bi bi-cash-stack"></i> Bills
+                </button>
+            </div>
+            <div class="col-3">
+                <button class="action-btn-box w-100">
+                    <i class="bi bi-qr-code-scan"></i> Scan
+                </button>
+            </div>
+        </div>
+    </div>
+
+  
+
+    <a asp-controller="DeathSwitch" asp-action="Index" class="deathswitch-banner mb-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="shield-icon-box">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <strong class="fs-5">Open DeathSwitch</strong>
+                    @if (Model.IsDeathSwitchLive)
+                    {
+                        <span class="badge bg-primary text-white rounded-pill px-2" style="font-size: 9px; background-color: rgba(255,255,255,0.2) !important;">Live</span>
+                    }
+                </div>
+                <small class="opacity-75 d-block" style="font-size: 11px;">@Model.ProtectedLovedOnesCount loved ones protected · last liveness ping @Model.LastPingDaysAgo days ago</small>
+            </div>
+        </div>
+        <i class="bi bi-chevron-right fs-5 opacity-75"></i>
+    </a>
+
+    <a href="#" class="manage-card mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="manage-icon-box">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <strong class="d-block" style="font-size: 14px; color: #1e2538;">Manage loved ones</strong>
+                <small class="text-muted" style="font-size: 11px;">Add, edit or remove beneficiaries · ID + biometric required</small>
+            </div>
+        </div>
+        <i class="bi bi-chevron-right text-muted fs-5"></i>
+    </a>
+
+    <div class="bg-white p-3 border rounded-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Recent activity</h5>
+            <a href="#" class="text-decoration-none fw-bold" style="font-size: 12px; color: #324b9b;">See all <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+            @foreach (var tx in Model.RecentTransactions)
+            {
+                <div class="d-flex align-items-center justify-content-between py-1">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="tx-circle">@tx.Initial</div>
+                        <div>
+                            <strong class="d-block" style="font-size: 13px; color: #1e2538;">@tx.Description</strong>
+                            <small class="text-muted" style="font-size: 11px;">
+                                @tx.Timestamp.ToString("dd MMM · HH:mm") · @tx.Category
+                            </small>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <strong style="font-size: 14px; color: @(tx.IsIncome ? "#198754" : "#1e2538")">
+                            @(tx.IsIncome ? "+" : "")R @tx.Amount.ToString("#,##0.00", new System.Globalization.CultureInfo("fr-FR"))
+                        </strong>
+                    </div>
+                </div>
+                @if (tx != Model.RecentTransactions.Last())
+                {
+                    <hr class="m-0 opacity-5" />
+                }
+            }
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-controller="Home" asp-action="Index" class="nav-item-custom active">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Home</span>
+            <div class="active-indicator"></div>
+        </a>
+    </div>
+
+</div>

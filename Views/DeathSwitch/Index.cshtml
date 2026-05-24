@@ -1,0 +1,324 @@
+@model WillCreate.Models.DeathSwitchViewModel
+
+@{
+    ViewData["Title"] = "DeathSwitch";
+}
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mobile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fdfdfd;
+        min-height: 100vh;
+        padding-bottom: 90px;
+        position: relative;
+    }
+
+    .settings-btn {
+        background: white;
+        border: 1px solid #eaeaea;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 16px;
+        color: #1e2538;
+    }
+
+    .status-card {
+        background: linear-gradient(135deg, #091468 0%, #1736a6 50%, #2953cc 100%);
+        border-radius: 24px;
+        color: white;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(23, 54, 166, 0.15);
+    }
+
+    .progress-ring-box {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .progress-ring-inner {
+        width: 104px;
+        height: 104px;
+        background: #112d91;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signals-card,
+    .local-actions-card {
+        background: white;
+        border: 1px solid #f0f0f0;
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+
+    .signal-icon-container {
+        width: 42px;
+        height: 42px;
+        background-color: #f0f4f9;
+        color: #2c4da7;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .custom-progress {
+        height: 4px;
+        background-color: #ebedf2;
+        border-radius: 2px;
+    }
+
+    .custom-progress-bar {
+        background-color: #3b66d9;
+        height: 100%;
+        border-radius: 2px;
+    }
+
+    .manage-link-card {
+        background: white;
+        border-radius: 18px;
+        border: 1px solid #eef0f5;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .beneficiary-row {
+        background: #fcfdff;
+        border: 1px solid #eef0f5;
+        border-radius: 16px;
+        padding: 12px;
+    }
+
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-item-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 10px;
+        color: #0f2c8d;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .nav-item-custom i {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+</style>
+
+<div class="mobile-container p-3">
+    <div class="d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width: 20px; height: 24px; background: #ff6b35; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;"></div>
+            <div>
+                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 0.5px; line-height:1;">Standard Bank</small>
+                <strong style="color: #1e2538; font-size: 18px;">DeathSwitch</strong>
+            </div>
+        </div>
+        <button class="settings-btn btn">Settings</button>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.NoticeMessage))
+    {
+        <div class="alert alert-primary py-2 mb-3" style="font-size: 12px;">@Model.NoticeMessage</div>
+    }
+
+    <div class="status-card mb-3">
+        <div class="row align-items-center g-0">
+            <div class="col-5 d-flex justify-content-center">
+                <div class="progress-ring-box" style="background: conic-gradient(#ff9f1c 0% @Model.CurrentProbability%, rgba(255, 255, 255, 0.15) @Model.CurrentProbability% 100%);">
+                    <div class="progress-ring-inner">
+                        <small class="opacity-60 text-uppercase tracking-wider" style="font-size: 9px; font-weight:700;">Probability</small>
+                        <span class="fs-2 fw-bold my-0" style="line-height: 1.1;">@Model.CurrentProbability%</span>
+                        <small class="opacity-75" style="font-size: 9px;">@Model.SystemStatusText</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-7 ps-2">
+                <small class="opacity-60 text-uppercase d-block fw-bold tracking-wider mb-1" style="font-size: 10px;">Account Holder</small>
+                <h4 class="fw-bold mb-3" style="font-size: 20px;">@Model.AccountHolderName</h4>
+                <small class="opacity-75 d-block mb-2" style="font-size: 11px;">
+                    Money left in bank account: R @Model.BankAccountMoney.ToString("#,##0.00", new System.Globalization.CultureInfo("fr-FR"))
+                </small>
+
+                <div class="d-flex flex-column gap-1" style="font-size: 11px;">
+                    @foreach (var rule in Model.Thresholds)
+                    {
+                        <div>
+                            <span class="fw-bold">@rule.Percentage%</span>
+                            <span class="opacity-75">- @rule.ActionDescription</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="signals-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Live signals</h5>
+            <small class="text-muted" style="font-size: 11px;">Weighted to 100</small>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+            @foreach (var signal in Model.LiveSignals)
+            {
+                <div class="d-flex align-items-start gap-3">
+                    <div class="signal-icon-container">
+                        <i class="bi @signal.IconClass"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <strong style="font-size: 14px; color: #1e2538;">@signal.Title</strong>
+                            <span class="text-muted fw-bold" style="font-size: 11px;">@signal.CurrentScore/@signal.MaxScore</span>
+                        </div>
+
+                        <div class="custom-progress my-2">
+                            @{
+                                var pct = (signal.MaxScore > 0) ? ((double)signal.CurrentScore / signal.MaxScore) * 100 : 0;
+                            }
+                            <div class="custom-progress-bar" style="width: @pct%"></div>
+                        </div>
+
+                        <small class="text-muted d-block" style="font-size: 11px;">@signal.Subtitle</small>
+                    </div>
+                </div>
+                @if (signal != Model.LiveSignals.Last())
+                {
+                    <hr class="m-0 opacity-5" />
+                }
+            }
+        </div>
+    </div>
+
+    <div class="local-actions-card mb-3">
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+            <strong style="font-size: 14px; color: #1e2538;">Money beneficiaries</strong>
+            <small class="text-muted" style="font-size: 11px;">@Model.TotalAllocationPercentage% allocated</small>
+        </div>
+        <small class="text-muted d-block mb-3" style="font-size: 11px;">
+            This distributes only the money left in the bank account after the account holder passes away.
+        </small>
+
+        <a asp-controller="DeathSwitch" asp-action="VerifyBeneficiaryIdentity" asp-route-step="id" class="btn btn-outline-primary w-100 rounded-4 mb-3">
+            <i class="bi bi-shield-check me-1"></i>
+            Verify identity to add beneficiary
+        </a>
+
+        @if (Model.Beneficiaries.Any())
+        {
+            <div class="d-flex flex-column gap-2">
+                @foreach (var beneficiary in Model.Beneficiaries)
+                {
+                    <div class="beneficiary-row d-flex align-items-center justify-content-between gap-2">
+                        <div class="text-truncate">
+                            <strong class="d-block text-truncate" style="font-size: 13px; color: #1e2538;">@beneficiary.FullName</strong>
+                            <small class="text-muted" style="font-size: 11px;">@beneficiary.Relationship · @beneficiary.AllocationPercentage% of bank-account money</small>
+                        </div>
+                        <form asp-controller="DeathSwitch" asp-action="RemoveBeneficiary" method="post">
+                            <input type="hidden" name="id" value="@beneficiary.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-4">Remove</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <small class="text-muted" style="font-size: 11px;">No beneficiaries added yet.</small>
+        }
+    </div>
+
+    <div class="local-actions-card mb-3">
+        <strong class="d-block mb-1" style="font-size: 14px; color: #1e2538;">@Model.WorkflowStatusText</strong>
+        <small class="text-muted d-block mb-3" style="font-size: 11px;">Last alive confirmation: @Model.LastAliveConfirmedText</small>
+
+        <form asp-controller="DeathSwitch" asp-action="ConfirmAlive" method="post" class="mb-2">
+            <button type="submit" class="btn btn-primary w-100 rounded-4">Confirm I am alive</button>
+        </form>
+
+        <div class="row g-2">
+            <div class="col-6">
+                <form asp-controller="DeathSwitch" asp-action="RecordSignal" method="post">
+                    <input type="hidden" name="signalType" value="Hospital" />
+                    <button type="submit" class="btn btn-outline-primary w-100 rounded-4">Hospital signal</button>
+                </form>
+            </div>
+            <div class="col-6">
+                <form asp-controller="DeathSwitch" asp-action="RecordSignal" method="post">
+                    <input type="hidden" name="signalType" value="NextOfKin" />
+                    <button type="submit" class="btn btn-outline-primary w-100 rounded-4">Next of kin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="local-actions-card mb-3">
+        <strong class="d-block mb-2" style="font-size: 14px; color: #1e2538;">Documents</strong>
+        <form asp-controller="DeathSwitch" asp-action="UploadDocument" method="post" enctype="multipart/form-data" class="mb-3">
+            <input type="file" name="document" class="form-control form-control-sm mb-2" />
+            <button type="submit" class="btn btn-outline-primary w-100 rounded-4">Upload document locally</button>
+        </form>
+
+        @if (Model.UploadedDocuments.Any())
+        {
+            <div class="d-flex flex-column gap-2">
+                @foreach (var document in Model.UploadedDocuments)
+                {
+                    <div class="d-flex justify-content-between gap-2" style="font-size: 11px;">
+                        <span class="text-truncate">@document.OriginalFileName</span>
+                        <span class="text-muted">@document.UploadedAt.ToString("dd MMM HH:mm")</span>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <small class="text-muted" style="font-size: 11px;">No local documents uploaded yet.</small>
+        }
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-controller="Home" asp-action="Index" class="nav-item-custom">
+            <i class="bi bi-house-door"></i>
+            <span>Home</span>
+        </a>
+    </div>
+</div>

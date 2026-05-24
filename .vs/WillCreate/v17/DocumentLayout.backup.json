@@ -1,0 +1,277 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\views\\deathswitch\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:views\\deathswitch\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\views\\lovedones\\beneficiaries.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:views\\lovedones\\beneficiaries.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\views\\lovedones\\verifyid.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:views\\lovedones\\verifyid.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\controllers\\lovedonescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:controllers\\lovedonescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\models\\beneficiariesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:models\\beneficiariesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\controllers\\deathswitchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:controllers\\deathswitchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\models\\verifyidentityviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:models\\verifyidentityviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\models\\deathswitchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:models\\deathswitchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|c:\\users\\ismael\\downloads\\willcreate\\willcreate\\willcreate.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F9BF2FBF-6787-416C-8550-598ACB6BA79B}|WillCreate.csproj|solutionrelative:willcreate.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "VerifyID.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\LovedOnes\\VerifyID.cshtml",
+              "RelativeDocumentMoniker": "Views\\LovedOnes\\VerifyID.cshtml",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\LovedOnes\\VerifyID.cshtml",
+              "RelativeToolTip": "Views\\LovedOnes\\VerifyID.cshtml",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAAAPwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T22:24:06.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LovedOnesController.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Controllers\\LovedOnesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\LovedOnesController.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Controllers\\LovedOnesController.cs",
+              "RelativeToolTip": "Controllers\\LovedOnesController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T22:22:26.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "VerifyIdentityViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\VerifyIdentityViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\VerifyIdentityViewModel.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\VerifyIdentityViewModel.cs",
+              "RelativeToolTip": "Models\\VerifyIdentityViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T22:21:44.519Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-23T22:15:19.769Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\DeathSwitch\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\DeathSwitch\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\DeathSwitch\\Index.cshtml",
+              "RelativeToolTip": "Views\\DeathSwitch\\Index.cshtml",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAAAEQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T21:39:08.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T21:15:19.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BeneficiariesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\BeneficiariesViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\BeneficiariesViewModel.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\BeneficiariesViewModel.cs",
+              "RelativeToolTip": "Models\\BeneficiariesViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T22:40:04.993Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Beneficiaries.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\LovedOnes\\Beneficiaries.cshtml",
+              "RelativeDocumentMoniker": "Views\\LovedOnes\\Beneficiaries.cshtml",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\LovedOnes\\Beneficiaries.cshtml",
+              "RelativeToolTip": "Views\\LovedOnes\\Beneficiaries.cshtml",
+              "ViewState": "AgIAANEAAAAAAAAAAAAQwPUAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T22:43:30.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T22:59:01.001Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DeathSwitchController.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Controllers\\DeathSwitchController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DeathSwitchController.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Controllers\\DeathSwitchController.cs",
+              "RelativeToolTip": "Controllers\\DeathSwitchController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAywA8AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T21:37:08.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DeathSwitchViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\DeathSwitchViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\DeathSwitchViewModel.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\DeathSwitchViewModel.cs",
+              "RelativeToolTip": "Models\\DeathSwitchViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T21:19:56.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAADQBAAAAAAAAAAAAAE0BAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-23T21:14:44.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T21:13:33.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "WillCreate.csproj",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\WillCreate.csproj",
+              "RelativeDocumentMoniker": "WillCreate.csproj",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\WillCreate.csproj",
+              "RelativeToolTip": "WillCreate.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-23T21:11:47.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\DashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\Ismael\\Downloads\\WillCreate\\WillCreate\\Models\\DashboardViewModel.cs",
+              "RelativeToolTip": "Models\\DashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T21:11:11.767Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

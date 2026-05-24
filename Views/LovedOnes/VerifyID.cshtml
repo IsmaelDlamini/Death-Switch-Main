@@ -1,0 +1,264 @@
+﻿@model WillCreate.Models.VerifyIdentityViewModel
+
+@{
+    ViewData["Title"] = "Verify Identity";
+}
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mobile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fdfdfd;
+        min-height: 100vh;
+        padding-bottom: 90px;
+        position: relative;
+    }
+
+    .secure-badge {
+        background-color: #e8f0fe;
+        color: #2a52be;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 20px;
+        padding: 6px 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    /* Top Informative Banner */
+    .hero-verify-card {
+        background: linear-gradient(135deg, #091468 0%, #2040b8 100%);
+        border-radius: 24px;
+        color: white;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(32, 64, 184, 0.15);
+    }
+    /* Multi-step indicator bar */
+    .step-bar {
+        height: 4px;
+        border-radius: 2px;
+        background-color: #e2e5ed;
+        width: 100%;
+    }
+
+        .step-bar.active {
+            background-color: #ff512f;
+        }
+
+    .step-text {
+        font-size: 11px;
+        font-weight: 600;
+        color: #8a92a6;
+        margin-top: 6px;
+    }
+
+        .step-text.active {
+            color: #1e2538;
+        }
+    /* Form Wrapper */
+    .input-verification-card {
+        background: white;
+        border: 1px solid #f0f2f5;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+    /* Custom Stylized ID Input Field Box */
+    .id-input-box {
+        border: 2px solid #2a52be;
+        border-radius: 20px;
+        padding: 16px;
+        font-size: 24px;
+        letter-spacing: 8px;
+        text-align: center;
+        color: #1e2538;
+        font-weight: bold;
+        background-color: #fff;
+    }
+
+        .id-input-box:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(42, 82, 190, 0.15);
+        }
+    /* Mimicking the faded/disabled styling until entry occurs */
+    .btn-continue-disabled {
+        background: #fafafa;
+        color: #d1d5db;
+        border: 1px solid #f0f0f0;
+        border-radius: 20px;
+        padding: 14px;
+        font-weight: 600;
+        font-size: 16px;
+        width: 100%;
+        cursor: not-allowed;
+    }
+    /* Footer Security Callout Banner */
+    .info-security-card {
+        background: white;
+        border: 1px solid #eef0f6;
+        border-radius: 18px;
+        padding: 16px;
+        font-size: 11px;
+        color: #4f5a70;
+        line-height: 1.5;
+    }
+    /* Sticky Bottom Footer Navigation */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-item-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 10px;
+        color: #0f2c8d;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+        .nav-item-custom.active {
+            color: #0f2c8d;
+            font-weight: 700;
+        }
+
+        .nav-item-custom i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+    .active-indicator {
+        width: 20px;
+        height: 3px;
+        background-color: #ff4a22;
+        border-radius: 2px;
+        margin-top: 2px;
+    }
+</style>
+
+<div class="mobile-container p-3">
+
+    <div class="d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width: 20px; height: 24px; background: #ff6b35; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;"></div>
+            <div>
+                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 0.5px; line-height:1;">Standard Bank</small>
+                <strong style="color: #1e2538; font-size: 18px;">DeathSwitch</strong>
+            </div>
+        </div>
+        <div class="secure-badge d-flex align-items-center gap-1">
+            <i class="bi bi-lock-fill"></i> Secure Area
+        </div>
+    </div>
+
+    <div class="hero-verify-card mb-4">
+        <small class="opacity-60 text-uppercase d-block fw-bold tracking-wider mb-1" style="font-size: 10px;">Verify it's really you</small>
+        <h4 class="fw-bold mb-2" style="font-size: 22px;">Manage your loved ones safely</h4>
+        <p class="m-0 opacity-80" style="font-size: 12px; line-height: 1.6;">
+            Because adding, editing or removing beneficiaries changes who can receive your money, we need to confirm your ID and a live biometric check first.
+        </p>
+    </div>
+
+    <div class="row g-2 mb-4 px-1">
+        <div class="col-4">
+            <div class="step-bar active"></div>
+            <div class="step-text active">1. ID number</div>
+        </div>
+        <div class="col-4">
+            <div class="step-bar"></div>
+            <div class="step-text">2. Face scan</div>
+        </div>
+        <div class="col-4">
+            <div class="step-bar"></div>
+            <div class="step-text">3. Biometric</div>
+        </div>
+    </div>
+
+    <div class="input-verification-card mb-3">
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-check-circle text-primary fs-5"></i>
+            <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Confirm your SA ID number</h5>
+        </div>
+        <p class="text-muted mb-4" style="font-size: 12px;">
+            Enter your 13-digit South African ID. We check it against the Standard Bank record on file.
+        </p>
+
+        <form asp-controller="LovedOnes" asp-action="VerifyID" method="post">
+            <div class="d-flex flex-column mb-3">
+                <input asp-for="NationalIdNumber"
+                       type="password"
+                       class="w-100 id-input-box"
+                       maxlength="13"
+                       placeholder="•••••••••••••"
+                       id="idInputField"
+                       autocomplete="off" />
+
+                <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+                    <span asp-validation-for="NationalIdNumber" class="text-danger small"></span>
+                    <small id="charCounter" class="text-muted ms-auto" style="font-size: 11px;">0/13 digits</small>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-continue-disabled" id="submitBtn" disabled>
+                Continue
+            </button>
+        </form>
+    </div>
+
+    <div class="info-security-card d-flex align-items-start gap-3 mb-5">
+        <i class="bi bi-lock text-primary fs-5 mt-1"></i>
+        <div>
+            Standard Bank will never ask for your PIN or OTP to verify you. This check happens entirely on your device.
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-controller="Home" asp-action="Index" class="nav-item-custom">
+            <i class="bi bi-house-door"></i>
+            <span>Home</span>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    const idInput = document.getElementById('idInputField');
+    const counter = document.getElementById('charCounter');
+    const submitBtn = document.getElementById('submitBtn');
+
+    idInput.addEventListener('input', (e) => {
+        // Enforce numeric characters only
+        let value = e.target.value.replace(/\D/g, '');
+        e.target.value = value;
+
+        let len = value.length;
+        counter.textContent = `${len}/13 digits`;
+
+        if (len === 13) {
+            submitBtn.disabled = false;
+            submitBtn.className = "btn btn-primary w-100 py-3 rounded-4 fw-bold";
+            submitBtn.style.backgroundColor = "#2a52be";
+            submitBtn.style.border = "none";
+        } else {
+            submitBtn.disabled = true;
+            submitBtn.className = "btn-continue-disabled";
+            submitBtn.style = ""; // Resets back to static CSS style configuration block
+        }
+    });
+</script>

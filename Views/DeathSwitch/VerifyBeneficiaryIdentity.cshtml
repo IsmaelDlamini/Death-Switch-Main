@@ -1,0 +1,341 @@
+@{
+    var step = (ViewData["Step"] as string) ?? "id";
+    var isId = step == "id";
+    var isFace = step == "face";
+    var isFingerprint = step == "fingerprint";
+    ViewData["Title"] = "Verify Identity";
+}
+
+<style>
+    body {
+        background-color: #f4f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mobile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fdfdfd;
+        min-height: 100vh;
+        padding-bottom: 90px;
+        position: relative;
+    }
+
+    .secure-badge {
+        background-color: #e8f0fe;
+        color: #2a52be;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 20px;
+        padding: 6px 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-verify-card {
+        background: linear-gradient(135deg, #091468 0%, #2040b8 100%);
+        border-radius: 24px;
+        color: white;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(32, 64, 184, 0.15);
+    }
+
+    .step-bar {
+        height: 4px;
+        border-radius: 2px;
+        background-color: #e2e5ed;
+        width: 100%;
+    }
+
+    .step-bar.active {
+        background-color: #ff512f;
+    }
+
+    .step-text {
+        font-size: 11px;
+        font-weight: 600;
+        color: #8a92a6;
+        margin-top: 6px;
+    }
+
+    .step-text.active {
+        color: #1e2538;
+    }
+
+    .verification-card {
+        background: white;
+        border: 1px solid #f0f2f5;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+
+    .id-input-box {
+        border: 2px solid #2a52be;
+        border-radius: 20px;
+        padding: 16px;
+        font-size: 24px;
+        letter-spacing: 8px;
+        text-align: center;
+        color: #1e2538;
+        font-weight: bold;
+        background-color: #fff;
+    }
+
+    .id-input-box:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(42, 82, 190, 0.15);
+    }
+
+    .btn-continue-disabled {
+        background: #fafafa;
+        color: #d1d5db;
+        border: 1px solid #f0f0f0;
+        border-radius: 20px;
+        padding: 14px;
+        font-weight: 600;
+        font-size: 16px;
+        width: 100%;
+        cursor: not-allowed;
+    }
+
+    .face-scan-circle {
+        width: 220px;
+        height: 220px;
+        border: 4px solid #2a52be;
+        border-radius: 50%;
+        margin: 12px auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: #f8fbff;
+    }
+
+    .face-scan-circle::before,
+    .face-scan-circle::after {
+        content: "";
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border-color: #ff512f;
+        border-style: solid;
+    }
+
+    .face-scan-circle::before {
+        top: 20px;
+        left: 20px;
+        border-width: 4px 0 0 4px;
+        border-radius: 18px 0 0 0;
+    }
+
+    .face-scan-circle::after {
+        right: 20px;
+        bottom: 20px;
+        border-width: 0 4px 4px 0;
+        border-radius: 0 0 18px 0;
+    }
+
+    .face-person {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: #eaf0ff;
+        color: #2a52be;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 72px;
+    }
+
+    .fingerprint-sticker {
+        width: 190px;
+        height: 190px;
+        border-radius: 30px;
+        margin: 16px auto 20px;
+        background: #eef4ff;
+        border: 1px solid #dbe6ff;
+        color: #2a52be;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 24px rgba(42, 82, 190, 0.12);
+    }
+
+    .fingerprint-sticker i {
+        font-size: 104px;
+    }
+
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    }
+
+    .nav-item-custom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 10px;
+        color: #0f2c8d;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .nav-item-custom i {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+</style>
+
+<div class="mobile-container p-3">
+    <div class="d-flex align-items-center justify-content-between my-3">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width: 20px; height: 24px; background: #ff6b35; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;"></div>
+            <div>
+                <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 9px; letter-spacing: 0.5px; line-height:1;">Standard Bank</small>
+                <strong style="color: #1e2538; font-size: 18px;">DeathSwitch</strong>
+            </div>
+        </div>
+        <div class="secure-badge d-flex align-items-center gap-1">
+            <i class="bi bi-lock-fill"></i> Secure Area
+        </div>
+    </div>
+
+    <div class="hero-verify-card mb-4">
+        <small class="opacity-60 text-uppercase d-block fw-bold mb-1" style="font-size: 10px;">Beneficiary protection</small>
+        <h4 class="fw-bold mb-2" style="font-size: 22px;">Verify before adding a beneficiary</h4>
+        <p class="m-0 opacity-80" style="font-size: 12px; line-height: 1.6;">
+            These screens are prototype checks only. They show the intended identity flow without connecting to a real camera, fingerprint reader or verification service.
+        </p>
+    </div>
+
+    <div class="row g-2 mb-4 px-1">
+        <div class="col-4">
+            <div class="step-bar @(isId || isFace || isFingerprint ? "active" : "")"></div>
+            <div class="step-text @(isId ? "active" : "")">1. ID number</div>
+        </div>
+        <div class="col-4">
+            <div class="step-bar @(isFace || isFingerprint ? "active" : "")"></div>
+            <div class="step-text @(isFace ? "active" : "")">2. Face scan</div>
+        </div>
+        <div class="col-4">
+            <div class="step-bar @(isFingerprint ? "active" : "")"></div>
+            <div class="step-text @(isFingerprint ? "active" : "")">3. Fingerprint</div>
+        </div>
+    </div>
+
+    <div class="verification-card mb-3">
+        @if (isId)
+        {
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-person-vcard text-primary fs-5"></i>
+                <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Confirm your SA ID number</h5>
+            </div>
+            <p class="text-muted mb-4" style="font-size: 12px;">
+                Enter your 13-digit ID number to continue to the prototype biometric steps.
+            </p>
+
+            <form asp-controller="DeathSwitch" asp-action="VerifyBeneficiaryIdentity" method="get">
+                <input type="hidden" name="step" value="face" />
+                <div class="d-flex flex-column mb-3">
+                    <input type="password"
+                           class="w-100 id-input-box"
+                           maxlength="13"
+                           placeholder="•••••••••••••"
+                           id="idInputField"
+                           autocomplete="off" />
+
+                    <div class="d-flex justify-content-end align-items-center mt-2 px-1">
+                        <small id="charCounter" class="text-muted" style="font-size: 11px;">0/13 digits</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-continue-disabled" id="submitBtn" disabled>
+                    Continue to face scan
+                </button>
+            </form>
+        }
+        else if (isFace)
+        {
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-camera text-primary fs-5"></i>
+                <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Prototype face scan</h5>
+            </div>
+            <p class="text-muted mb-3" style="font-size: 12px;">
+                This is a visual placeholder for a face scan. No camera is opened and no biometric data is captured.
+            </p>
+
+            <div class="face-scan-circle" aria-label="Prototype face scan illustration">
+                <div class="face-person">
+                    <i class="bi bi-person"></i>
+                </div>
+            </div>
+
+            <a asp-controller="DeathSwitch" asp-action="VerifyBeneficiaryIdentity" asp-route-step="fingerprint" class="btn btn-primary w-100 py-3 rounded-4 fw-bold" style="background-color: #2a52be; border: none;">
+                Continue to fingerprint
+            </a>
+        }
+        else
+        {
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-fingerprint text-primary fs-5"></i>
+                <h5 class="m-0 fw-bold" style="color: #1e2538; font-size: 16px;">Prototype fingerprint verification</h5>
+            </div>
+            <p class="text-muted mb-3" style="font-size: 12px;">
+                This is a fingerprint sticker placeholder. It does not read, store or validate a fingerprint.
+            </p>
+
+            <div class="fingerprint-sticker" aria-label="Prototype fingerprint sticker">
+                <i class="bi bi-fingerprint"></i>
+            </div>
+
+            <a asp-controller="DeathSwitch" asp-action="AddBeneficiary" class="btn btn-primary w-100 py-3 rounded-4 fw-bold" style="background-color: #2a52be; border: none;">
+                Continue to add beneficiary
+            </a>
+        }
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-controller="DeathSwitch" asp-action="Index" class="nav-item-custom">
+            <i class="bi bi-arrow-left-circle"></i>
+            <span>Back</span>
+        </a>
+    </div>
+</div>
+
+@if (isId)
+{
+    <script>
+        const idInput = document.getElementById('idInputField');
+        const counter = document.getElementById('charCounter');
+        const submitBtn = document.getElementById('submitBtn');
+
+        idInput.addEventListener('input', (e) => {
+            const value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+            counter.textContent = `${value.length}/13 digits`;
+
+            if (value.length === 13) {
+                submitBtn.disabled = false;
+                submitBtn.className = "btn btn-primary w-100 py-3 rounded-4 fw-bold";
+                submitBtn.style.backgroundColor = "#2a52be";
+                submitBtn.style.border = "none";
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.className = "btn-continue-disabled";
+                submitBtn.style = "";
+            }
+        });
+    </script>
+}
