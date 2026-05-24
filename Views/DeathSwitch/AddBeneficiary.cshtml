@@ -124,6 +124,42 @@
                 <span asp-validation-for="AllocationPercentage" class="text-danger small"></span>
             </div>
 
+            <div class="row g-2">
+                <div class="col-7 mb-3">
+                    <label asp-for="NationalIdNumber" class="form-label small fw-bold text-muted">SA ID number</label>
+                    <input asp-for="NationalIdNumber" class="form-control" maxlength="13" placeholder="13 digits" />
+                    <span asp-validation-for="NationalIdNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-5 mb-3">
+                    <label asp-for="ContactNumber" class="form-label small fw-bold text-muted">Mobile</label>
+                    <input asp-for="ContactNumber" class="form-control" placeholder="082..." />
+                    <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-7 mb-3">
+                    <label asp-for="BankName" class="form-label small fw-bold text-muted">Bank</label>
+                    <input asp-for="BankName" class="form-control" placeholder="Bank name" />
+                    <span asp-validation-for="BankName" class="text-danger small"></span>
+                </div>
+                <div class="col-5 mb-3">
+                    <label asp-for="AccountType" class="form-label small fw-bold text-muted">Type</label>
+                    <select asp-for="AccountType" class="form-select">
+                        <option value="Savings">Savings</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Current">Current</option>
+                    </select>
+                    <span asp-validation-for="AccountType" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="AccountNumber" class="form-label small fw-bold text-muted">Account number</label>
+                <input asp-for="AccountNumber" class="form-control" placeholder="Account number" />
+                <span asp-validation-for="AccountNumber" class="text-danger small"></span>
+            </div>
+
             <button type="submit" class="btn btn-primary w-100 py-3 rounded-4 fw-bold" style="background-color: #2a52be; border: none;">
                 Add beneficiary
             </button>

@@ -198,7 +198,7 @@
         </div>
 
         <div class="d-flex flex-column gap-3">
-            @foreach (var signal in Model.LiveSignals)
+            @foreach (var signal in Model.LiveSignals.Where(signal => signal.Title != "Liveness ping"))
             {
                 <div class="d-flex align-items-start gap-3">
                     <div class="signal-icon-container">
@@ -250,7 +250,13 @@
                     <div class="beneficiary-row d-flex align-items-center justify-content-between gap-2">
                         <div class="text-truncate">
                             <strong class="d-block text-truncate" style="font-size: 13px; color: #1e2538;">@beneficiary.FullName</strong>
-                            <small class="text-muted" style="font-size: 11px;">@beneficiary.Relationship · @beneficiary.AllocationPercentage% of bank-account money</small>
+                            @{
+                                var accountTail = string.IsNullOrWhiteSpace(beneficiary.AccountNumber) || beneficiary.AccountNumber.Length < 4
+                                    ? "----"
+                                    : beneficiary.AccountNumber[^4..];
+                            }
+                            <small class="text-muted d-block" style="font-size: 11px;">@beneficiary.Relationship · @beneficiary.AllocationPercentage% of bank-account money</small>
+                            <small class="text-muted d-block" style="font-size: 11px;">@beneficiary.BankName @beneficiary.AccountType ••@accountTail</small>
                         </div>
                         <form asp-controller="DeathSwitch" asp-action="RemoveBeneficiary" method="post">
                             <input type="hidden" name="id" value="@beneficiary.Id" />
@@ -264,30 +270,6 @@
         {
             <small class="text-muted" style="font-size: 11px;">No beneficiaries added yet.</small>
         }
-    </div>
-
-    <div class="local-actions-card mb-3">
-        <strong class="d-block mb-1" style="font-size: 14px; color: #1e2538;">@Model.WorkflowStatusText</strong>
-        <small class="text-muted d-block mb-3" style="font-size: 11px;">Last alive confirmation: @Model.LastAliveConfirmedText</small>
-
-        <form asp-controller="DeathSwitch" asp-action="ConfirmAlive" method="post" class="mb-2">
-            <button type="submit" class="btn btn-primary w-100 rounded-4">Confirm I am alive</button>
-        </form>
-
-        <div class="row g-2">
-            <div class="col-6">
-                <form asp-controller="DeathSwitch" asp-action="RecordSignal" method="post">
-                    <input type="hidden" name="signalType" value="Hospital" />
-                    <button type="submit" class="btn btn-outline-primary w-100 rounded-4">Hospital signal</button>
-                </form>
-            </div>
-            <div class="col-6">
-                <form asp-controller="DeathSwitch" asp-action="RecordSignal" method="post">
-                    <input type="hidden" name="signalType" value="NextOfKin" />
-                    <button type="submit" class="btn btn-outline-primary w-100 rounded-4">Next of kin</button>
-                </form>
-            </div>
-        </div>
     </div>
 
     <div class="local-actions-card mb-3">
@@ -319,6 +301,10 @@
         <a asp-controller="Home" asp-action="Index" class="nav-item-custom">
             <i class="bi bi-house-door"></i>
             <span>Home</span>
+        </a>
+        <a asp-controller="DeathSwitch" asp-action="BeneficiaryDemo" class="nav-item-custom ms-5">
+            <i class="bi bi-person-hearts"></i>
+            <span>Beneficiary demo</span>
         </a>
     </div>
 </div>
